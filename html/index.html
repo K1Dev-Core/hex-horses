@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจัดการม้า</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg">
+        <div class="character-section">
+            <div class="character-image">
+                <img src="./images/char.png" alt="Character" class="char-img">
+            </div>
+            <div class="speech-bubble">
+                <div class="speech-text">
+                    <p>"ยินดีต้อนรับสู่ระบบจัดการม้า!"</p>
+                    <p>"คุณสามารถดูรายการม้าทั้งหมดของคุณได้ที่นี่"</p>
+                 
+                </div>
+            </div>
+        </div>
+        
+        <div class="teleport-container">
+            <div class="teleport-header">
+                <div class="th-title">รายการม้า</div>
+                <div class="th-subtitle">ม้าทั้งหมดของคุณ</div>
+            </div>
+
+            <div class="teleport-main">
+                <div class="location-selection">
+                    <div class="ls-title">รายการม้า</div>
+                    <div class="location-list" id="horseList">
+                    </div>
+                </div>
+
+                <div class="selected-location" id="selectedHorse">
+                    <div class="sl-title">ข้อมูลม้า</div>
+                    <div class="sl-info">
+                        <div class="sl-name-container">
+                            <div class="sl-name" id="selectedHorseName">-</div>
+                            <span class="edit-name-icon" id="editNameIcon" style="display: none; font-size: 16px; cursor: pointer;">[แก้ไข]</span>
+                        </div>
+                        <div class="sl-description" id="selectedHorseId">ไอดี: -</div>
+                        <div class="sl-description" id="selectedHorseGender">เพศ: -</div>
+                        <div class="sl-description" id="selectedHorseModel">โมเดล: -</div>
+                        <div class="sl-description" id="selectedHorseAge">อายุ: -</div>
+                        <div class="sl-description sl-injured" id="selectedHorseInjured" style="display: none;">บาดเจ็บ</div>
+                    </div>
+                    <div class="teleport-btn-container">
+                        <img src="./images/generic_horse_equip_saddlebag.png" alt="Storage Icon" class="teleport-btn-icon">
+                        <button class="teleport-btn" id="openStorageBtn" disabled>
+                            เปิดคลัง
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="editNameModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-title">แก้ไขชื่อม้า</div>
+            </div>
+            <div class="modal-content">
+                <div class="modal-input-group">
+                    <label class="modal-label">ชื่อม้า (ภาษาอังกฤษเท่านั้น)</label>
+                    <input type="text" class="modal-input" id="editHorseNameInput" maxlength="20" pattern="[a-zA-Z0-9\s]*" placeholder="กรอกชื่อม้า (English only)">
+                    <div class="modal-price" id="changeNamePrice">ค่าบริการ: $0</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-cancel" id="cancelEditBtn">ยกเลิก</button>
+                <button class="modal-btn modal-btn-save" id="saveEditBtn">บันทึก</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="text3d-container" id="text3dContainer">
+        <div class="text3d-box" id="text3dBox">
+            <span class="text3d-key" id="text3dKey"></span>
+            <span class="text3d-action" id="text3dAction"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
